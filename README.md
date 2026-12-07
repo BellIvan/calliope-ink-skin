@@ -42,6 +42,29 @@ dsh plugin --profile desktop add github:BellIvan/calliope-ink-skin
 | 阴天浓度 | `html[…="light"] #calliope-sky { opacity }` | `0.72`（`0` = 纯纸） |
 | 律动光颜色（配合 dsh-whale-music） | `--calliope-beat` | `hsl(38 60% 52%)` 暖灯金 |
 
+## 可选：和音乐插件搭配（dsh-whale-music）
+
+**本皮肤不含音乐播放器**，只对 [`dsh-whale-music`](https://www.npmjs.com/package/dsh-whale-music)
+做了配色适配。没装它也完全没问题——下面这些规则只是空转。
+
+装上之后（`dsh plugin --profile desktop add dsh-whale-music`，装完同样要重启）会出现：
+
+- **律动光**：输入框边缘一圈细光跟着节拍亮，发第一条消息后沿窗口边框绕一圈，颜色默认取自专辑封面
+- **歌词**：运行指示器里逐字扫光，输入框下方显示当前这一句（外文歌带翻译）
+- **上下文发光线**：占用的小圆圈抽成一条线贴在输入框下沿
+
+皮肤替它做了三件事：
+
+1. **律动光色钉成主题色**（`--calliope-beat`，默认暖灯金）。插件默认从封面提取最饱和的
+   颜色写进 `--dshmu-glow-c`（落在 body 内联样式上）——纸主题里这会突然蹦出蓝/紫跳色。
+2. **上下文发光线也钉住**。它那条线用的 `--dshmu-glow` 里 token 名被拼成了
+   `--dsw-alias-brand-primary-new-colorprimary-new-color`（重复了一遍），所以永远落到
+   fallback 的 DSH 蓝，纸面上同样跳。
+3. **纸优先**：挡住它的「封面背景」。那个功能会把整个窗口底下铺成流动的专辑封面
+   （做法是把 app 根的 `--dsw-alias-bg-base` 改成透明），而纸主题的根基就是那张纸，
+   所以这里直接不显示封面层、并把底色钉回纸色。想要那个效果就删掉 `src/client.js`
+   里对应的一段，或在插件设置里关掉「封面背景」。
+
 ## 开发
 
 ```bash

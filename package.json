@@ -1,0 +1,74 @@
+{
+  "name": "calliope-ink-skin",
+  "version": "1.0.0",
+  "description": "纸墨 · 旧书店：dsh-ink-skin 的明暗双档配色 + calliope 的纸纹 / 光束 / 浮尘 / 宋体 / 彩蛋，合并成一个插件。",
+  "type": "module",
+  "private": false,
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "icon.svg",
+    "LICENSE",
+    "README.md"
+  ],
+  "license": "MIT",
+  "author": "BellIvan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BellIvan/calliope-ink-skin.git"
+  },
+  "homepage": "https://github.com/BellIvan/calliope-ink-skin",
+  "bugs": {
+    "url": "https://github.com/BellIvan/calliope-ink-skin/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-skin",
+    "theme",
+    "cordis",
+    "deepseek-harness"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "test": "node scripts/build.mjs && node tools/selfcheck.mjs"
+  },
+  "dsh": {
+    "engines": {
+      "dsh": ">=0.2.0-rc.1"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-theme"
+      ],
+      "platform": "web",
+      "immediately": true
+    },
+    "skin": {
+      "title": "纸墨 · 旧书店",
+      "tones": [
+        "light",
+        "dark"
+      ]
+    }
+  }
+}

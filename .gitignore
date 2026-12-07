@@ -1,0 +1,21 @@
+# 依赖与构建产物以外的杂项
+node_modules/
+.upstream/
+
+# 本地备份（配色切换前的旧版本，不进仓库）
+backup/
+
+# 编辑器 / 系统
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 日志与临时探针
+*.log
+_probe_*.mjs
+_probe_*.ps1
+_probe_*.py
+_crop_*.png
+_palettes.png
+_render_palettes.py

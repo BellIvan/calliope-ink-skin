@@ -18,10 +18,13 @@
 dsh plugin --profile desktop add github:BellIvan/calliope-ink-skin
 ```
 
-装好后 **重启一次 DSH** —— 客户端 bundle 是在启动时组装的，只刷新页面不够。
+装好后**刷新页面**（Ctrl+R）就行，多数情况不用重启。
+
+> 极少数情况才需要退出重开一次 DSH：刷新后插件根本没出现在列表里，或者改动涉及
+> 宿主的 Node 侧（`index.js` / `cordis.patch.yml`）而不是 UI。纯界面的改动刷新即可。
 
 **本地目录装**：把本目录放到任意位置，然后在 DSH 的 **Plugins → Add plugin**
-里选这个文件夹；装完同样重启一次。
+里选这个文件夹；装完同样刷新页面（同上）。
 
 ## 用
 
@@ -34,7 +37,7 @@ dsh plugin --profile desktop add github:BellIvan/calliope-ink-skin
 
 ## 三个常用旋钮
 
-都在 `src/client.js`，改完 `node scripts/build.mjs` + 重启：
+都在 `src/client.js`，改完 `node scripts/build.mjs` 然后刷新页面：
 
 | 旋钮 | 位置 | 现在 |
 |---|---|---|
@@ -47,7 +50,7 @@ dsh plugin --profile desktop add github:BellIvan/calliope-ink-skin
 **本皮肤不含音乐播放器**，只对 [`dsh-whale-music`](https://www.npmjs.com/package/dsh-whale-music)
 做了配色适配。没装它也完全没问题——下面这些规则只是空转。
 
-装上之后（`dsh plugin --profile desktop add dsh-whale-music`，装完同样要重启）会出现：
+装上之后（`dsh plugin --profile desktop add dsh-whale-music`，装完刷新页面）会出现：
 
 - **律动光**：输入框边缘一圈细光跟着节拍亮，发第一条消息后沿窗口边框绕一圈，颜色默认取自专辑封面
 - **歌词**：运行指示器里逐字扫光，输入框下方显示当前这一句（外文歌带翻译）
@@ -67,11 +70,16 @@ dsh plugin --profile desktop add github:BellIvan/calliope-ink-skin
 
 ## 开发
 
+改完 `src/client.js` 跑一次构建，然后**刷新页面**即可生效（纯 UI 改动不需要重启 DSH）：
+
 ```bash
 node scripts/build.mjs          # src/client.js → lib/client.js
 node tools/selfcheck.mjs        # 加载器求值 + DOM stub 跑 apply/清理
 node scripts/build.mjs --check  # lib 与 src 是否同步
 ```
+
+只有改动宿主的 Node 侧（`index.js`、`cordis.patch.yml`）或新增插件行时，才需要
+退出重开一次 DSH。
 
 配色在 `src/client.js` 的 `L` / `D` / `PAIRS`；装饰的分档参数在同一个文件的
 `CSS` 与 `DUST_COLOR`。

@@ -35,7 +35,14 @@ dsh plugin --profile desktop add github:BellIvan/calliope-ink-skin
 彩蛋触发词：`calliope` / `muse` / `miusi`（访客登记本），`atan` / `shentan`（雪花）。
 不聚焦输入框直接敲即可。
 
-## 三个常用旋钮
+**环境音**（右下角小圆钮；平时透明度 0.18，鼠标移上去才清楚）：
+
+- 亮档点一下 → 💧 雨声；暗档点一下 → 🌙 夜声（很轻的夜气床 + 远处虫鸣）
+- **滚轮上下调音量**（20%–160%），会记在 localStorage 里
+- 切档时如果正在放，会自动换成另一档的声音
+- 声音是 Web Audio 实时合成的：不依赖音频文件、不占体积、没有素材版权
+
+## 常用旋钮
 
 都在 `src/client.js`，改完 `node scripts/build.mjs` 然后刷新页面：
 
@@ -44,6 +51,16 @@ dsh plugin --profile desktop add github:BellIvan/calliope-ink-skin
 | 雨量 | `const particleCount` | `110` |
 | 阴天浓度 | `html[…="light"] #calliope-sky { opacity }` | `0.72`（`0` = 纯纸） |
 | 律动光颜色（配合 dsh-whale-music） | `--calliope-beat` | `hsl(38 60% 52%)` 暖灯金 |
+| 动画帧率 | `FRAME_MS_ACTIVE` / `FRAME_MS_IDLE` | `1000/20` / 后台 `1000/10` |
+| 画布分辨率 | `RENDER_SCALE` | `0.5` |
+| 环境音大小 | `SOUNDS.light.gain` / `SOUNDS.dark.gain` | `0.95` / `0.85` |
+
+### 性能说明
+
+所有装饰画在同一张全屏 canvas 上：**20fps、0.5 倍分辨率、按透明度分桶批量描边**
+（110 条雨丝只发 4 次 `stroke()`，最多 180 颗水珠只发 4 次 `fill()`），
+画布用普通 alpha 而不是全屏 `mix-blend-mode`，窗口失焦降到 10fps，最小化完全不画。
+这样在 2560×1600 的核显机器上也不会把 GPU 吃满。嫌不够丝滑就调高帧率/分辨率，会更吃 GPU。
 
 ## 可选：和音乐插件搭配（dsh-whale-music）
 
